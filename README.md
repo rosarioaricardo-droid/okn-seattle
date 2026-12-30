@@ -17,3 +17,5 @@ https://github.com/vega/vega-datasets
 - `results/answers.txt` — результаты
 - `dashboard/` — ссылка и снимок DataLens
 - `report.md` — выводы
+
+Обновлено: 2026
