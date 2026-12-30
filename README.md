@@ -19,3 +19,5 @@ https://github.com/vega/vega-datasets
 - `report.md` — выводы
 
 Обновлено: 2026
+
+https://datalens.yandex/qahg5d9x4nzw8?_share_link=public
