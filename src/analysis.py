@@ -4,17 +4,17 @@ from load_data import ROOT, load_data
 
 
 def column(rows, name):
-    # Tira uma coluna da tabela e transforma o texto em numeros
+    # Берёт колонку и переводит в числа (Para mim: tira uma coluna da tabela e transforma o texto em números)
     return [float(row[name]) for row in rows]
 
 
 def average(values):
-    # Media = soma / quantidade
+     # Среднее = сумма / количество (Para mim: média aritmética simples = soma dividida pela quantidade)
     return sum(values) / len(values)
 
 
 def count_by_weather(rows):
-    # Conta quantos dias ha de cada tipo de tempo
+    # Считает дни по типам погоды (Para mim: conta quantos dias há de cada tipo de tempo — rain, sun, etc.)
     counts = {}
     for row in rows:
         counts[row["weather"]] = counts.get(row["weather"], 0) + 1
@@ -22,7 +22,7 @@ def count_by_weather(rows):
 
 
 def temp_by_period(rows, start, end):
-    # Media de temp_max por ano (0, 4) ou por mes (5, 7) da data AAAA-MM-DD
+    # Средняя temp_max по годам/месяцам (Para mim: agrupa por ano ou mês usando pedaços da data AAAA-MM-DD e calcula a média)
     groups = {}
     for row in rows:
         key = row["date"][start:end]
@@ -36,7 +36,7 @@ def main():
     top = max(counts, key=counts.get)
     sun = [r for r in rows if r["weather"] == "sun"]
     rain = [r for r in rows if r["weather"] == "rain"]
-    # Numero que nao existe no ficheiro: amplitude = maxima - minima
+    # Амплитуда = макс - мин (Para mim: número que não existe no ficheiro, calculado pela diferença entre temp_max e temp_min)
     ranges = [float(r["temp_max"]) - float(r["temp_min"]) for r in rows]
 
     lines = [
